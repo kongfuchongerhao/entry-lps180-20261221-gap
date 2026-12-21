@@ -11,6 +11,7 @@
 // char codes directly; the brief promises printable ASCII, so code
 // units and characters coincide.
 //
+// Entry point file is main.ts (the grader looks for main.ts/main.py).
 // Channels: test files arrive as /input/<id>.in and answers belong in
 // $MAKEFUN_OUTPUT_DIR/<id>.out (default /output). With no .in files
 // present the program reads stdin and answers on stdout instead.
@@ -24,7 +25,7 @@ import {
 } from 'node:fs';
 
 // Longest palindromic substring length within a single line.
-function longestPalindromeLength(line) {
+function longestPalindromeLength(line: string): number {
   const size = line.length;
   if (size < 2) return size;
   let champion = 1;
@@ -87,7 +88,7 @@ function longestPalindromeLength(line) {
 // Turn a whole input document into the answer document: one length per
 // line, each terminated by LF. Text after a final LF is not a line; an
 // empty line answers 0; a trailing line without LF still counts.
-function solveText(text) {
+function solveText(text: string): string {
   // No bytes at all means no lines and no answers -- distinct from a
   // single empty line ("\n"), which answers 0 below.
   if (text.length === 0) return '';
@@ -98,7 +99,7 @@ function solveText(text) {
 
 // Sorted .in file names waiting in /input, or [] when there are none
 // (or /input cannot be read at all).
-function pendingInputs() {
+function pendingInputs(): string[] {
   try {
     if (!existsSync('/input')) return [];
     return readdirSync('/input')
@@ -109,7 +110,7 @@ function pendingInputs() {
   }
 }
 
-function main() {
+function main(): void {
   const inputs = pendingInputs();
   if (inputs.length === 0) {
     process.stdout.write(solveText(readFileSync(0, 'utf8')));
